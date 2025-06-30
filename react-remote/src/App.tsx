@@ -1,35 +1,32 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./index.css";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { useState } from "react";
+import { Button } from "@/components/ui/button.tsx";
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  const [count, setCount] = useState<number>(0);
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Remote App - React</CardTitle>
+          <CardDescription>Remote running on :5174</CardDescription>
+        </CardHeader>
+        <CardContent>I'm a remote app 🚀</CardContent>
+        <CardFooter className="flex gap-2">
+          <Button onClick={() => setCount((prev) => prev + 1)}>Click</Button>
+          <p>You have clicked: {count} times</p>
+        </CardFooter>
+      </Card>
+    </div>
+  );
 }
 
-export default App
+export default App;
