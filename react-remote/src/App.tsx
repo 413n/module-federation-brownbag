@@ -1,30 +1,14 @@
-import "./index.css";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { useState } from "react";
-import { Button } from "@/components/ui/button.tsx";
+import CardWidget from "@/components/card/Card.tsx";
+import CalendarWidget from "@/components/calendar/Calendar.tsx";
+import LinearChartWidget from "@/components/linear-chart/LinearChart.tsx";
 
 function App() {
-  const [count, setCount] = useState<number>(0);
   return (
-    <div>
-      <Card>
-        <CardHeader>
-          <CardTitle>Remote App - React</CardTitle>
-          <CardDescription>Remote running on :5174</CardDescription>
-        </CardHeader>
-        <CardContent>I'm a remote app 🚀</CardContent>
-        <CardFooter className="flex gap-2">
-          <Button onClick={() => setCount((prev) => prev + 1)}>Click</Button>
-          <p>You have clicked: {count} times</p>
-        </CardFooter>
-      </Card>
+    <div className="p-3 flex flex-col gap-2">
+      <h1 className="font-semibold text-2xl">React - Remote</h1>
+      <CardWidget />
+      <CalendarWidget />
+      <LinearChartWidget />
     </div>
   );
 }
