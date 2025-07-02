@@ -13,19 +13,26 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       federation({
-        name: "react-remote",
+        name: "reactRemote",
         filename: "remoteEntry.js",
         remotes: {},
         exposes: {
-          "./remote-react-app": "./src/components/card/Card.tsx",
-          "./calendar-react-app": "./src/components/calendar/Calendar.tsx",
-          "./linear-chart-react-app":
-            "./src/components/linear-chart/LinearChart.tsx",
+          "./Card": "./src/components/card/Card.tsx",
+          "./Calendar": "./src/components/calendar/Calendar.tsx",
+          "./LinearChart": "./src/components/linear-chart/LinearChart.tsx",
         },
         shared: {
           react: {
             requiredVersion: dependencies.react,
             singleton: true,
+          },
+          "react/jsx-runtime": {
+            singleton: true,
+            requiredVersion: dependencies.react,
+          },
+          "react/jsx-dev-runtime": {
+            singleton: true,
+            requiredVersion: dependencies.react,
           },
         },
       }),

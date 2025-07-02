@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
       react(),
       federation({
         name: "host",
-        remotes: {
+        /*remotes: {
           reactRemote: {
             type: "module",
             name: "reactRemote",
@@ -20,14 +20,14 @@ export default defineConfig(({ mode }) => {
             entryGlobalName: "remote",
             shareScope: "default",
           },
-          vueRemote: {
+          vue: {
             type: "module",
-            name: "vueRemote",
+            name: "@brownbag/vue",
             entry: "http://localhost:5173/remoteEntry.js",
             entryGlobalName: "remote",
             shareScope: "default",
           },
-        },
+        },*/
         exposes: {},
         filename: "remoteEntry.js",
         shared: {
@@ -35,11 +35,29 @@ export default defineConfig(({ mode }) => {
             requiredVersion: dependencies.react,
             singleton: true,
           },
+          "react/jsx-runtime": {
+            singleton: true,
+            requiredVersion: dependencies.react,
+          },
+          "react/jsx-dev-runtime": {
+            singleton: true,
+            requiredVersion: dependencies.react,
+          },
         },
       }),
     ],
     server: {
       port: Number(env.VITE_PORT) || 5175,
+      proxy: {
+        "/reactRemote": {
+          target: "https://localhost:5174/",
+          secure: false,
+        },
+        "/vueRemote": {
+          target: "https://localhost:5173/",
+          secure: false,
+        },
+      },
     },
   };
 });

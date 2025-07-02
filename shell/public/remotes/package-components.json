@@ -1,0 +1,4 @@
+{
+	"reactRemote": "https://localhost:5174/reactRemote/remoteEntry.js",
+	"vueRemote": "https://localhost:5173/vueRemote/remoteEntry.js"
+}

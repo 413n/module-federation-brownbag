@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import path from "path";
 import { federation } from "@module-federation/vite";
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd());
 
@@ -16,11 +17,10 @@ export default defineConfig(({ mode }) => {
         customElement: true,
       }),
       federation({
-        name: "vue-remote",
+        name: "@brownbag/vue",
         filename: "remoteEntry.js",
         exposes: {
-          "./vue-card": "./src/components/Card.ce.vue",
-          "./vue-financial-table": "./src/components/FinancialTable.ce.vue",
+          "./FinancialTable": "./src/components/FinancialTable.ce.vue",
         },
       }),
     ],
