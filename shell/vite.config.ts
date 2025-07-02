@@ -12,10 +12,10 @@ export default defineConfig(({ mode }) => {
       react(),
       federation({
         name: "host",
-        /*remotes: {
-          reactRemote: {
+        remotes: {
+          "@brownbag/react": {
             type: "module",
-            name: "reactRemote",
+            name: "@brownbag/react",
             entry: "http://localhost:5174/remoteEntry.js",
             entryGlobalName: "remote",
             shareScope: "default",
@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => {
             entryGlobalName: "remote",
             shareScope: "default",
           },
-        },*/
+        },
         exposes: {},
         filename: "remoteEntry.js",
         shared: {
@@ -48,16 +48,6 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       port: Number(env.VITE_PORT) || 5175,
-      proxy: {
-        "/reactRemote": {
-          target: "https://localhost:5174/",
-          secure: false,
-        },
-        "/vueRemote": {
-          target: "https://localhost:5173/",
-          secure: false,
-        },
-      },
     },
   };
 });

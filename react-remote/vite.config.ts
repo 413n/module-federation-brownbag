@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       federation({
-        name: "reactRemote",
+        name: "@brownbag/react",
         filename: "remoteEntry.js",
         remotes: {},
         exposes: {
