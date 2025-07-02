@@ -1,16 +1,7 @@
-import { lazy } from "react";
-import { LazyComponent } from "./components/LazyComponent.tsx";
-
-type LazyComponentType = ({
-  children,
-}: {
-  children?: React.ReactNode;
-}) => React.JSX.Element;
-
-const RemoteReact = lazy(
-  // @ts-ignore
-  async () => import("@brownbag/react/Card"),
-);
+import Card from "./components/Card.tsx";
+import Calendar from "./components/Calendar.tsx";
+import Chart from "./components/Chart.tsx";
+import FinancialTable from "./components/FinancialTable.tsx";
 
 function App() {
   return (
@@ -23,24 +14,20 @@ function App() {
       }}
     >
       <h1 style={{ fontSize: 30, fontWeight: 600 }}>Shell</h1>
+      <div style={{ display: "flex", gap: 10 }}>
+        <Calendar />
+        <div style={{ width: 600 }}>
+          <Chart />
+        </div>
+        <FinancialTable />
+      </div>
       <div
         style={{
           display: "flex",
           gap: 20,
         }}
       >
-        {/*<Suspense fallback="loading...">
-          <RemoteReact />
-        </Suspense>*/}
-        <LazyComponent<LazyComponentType>
-          loading={null}
-          scope={"@brownbag/react"}
-          module="Calendar"
-          render={(Component) => <Component />}
-        />
-      </div>
-      <div style={{ display: "flex", gap: 10 }}>
-        <div style={{ width: 600 }}></div>
+        <Card />
       </div>
     </div>
   );

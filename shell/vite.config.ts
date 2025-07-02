@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
             entryGlobalName: "remote",
             shareScope: "default",
           },
-          vue: {
+          "@brownbag/vue": {
             type: "module",
             name: "@brownbag/vue",
             entry: "http://localhost:5173/remoteEntry.js",

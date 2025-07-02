@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
         filename: "remoteEntry.js",
         exposes: {
           "./FinancialTable": "./src/components/FinancialTable.ce.vue",
+          "./styles": "./src/style.css",
         },
       }),
     ],
