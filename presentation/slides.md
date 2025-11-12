@@ -30,6 +30,8 @@ layoutClass: gap-16
 
 A practical journey through microfrontends and module federation
 
+<!-- Joke on title. <br/> <br/> I'm trying to convince you to not use them. Of course, I'm not saying you should never use them. <br/> <br/> Mention that this is basically the lessons learned from the Post Windseeker project. -->
+
 ---
 layout: two-cols
 layoutClass: gap-16
@@ -41,108 +43,117 @@ layoutClass: gap-16
 
 ---
 layout: center
+class: text-center
 ---
 
-# What is a Microfrontend?
+# What is the Microfrontend architecture?
+
+<!-- A microfrontend is an approach to frontend development where an application is split into distinct, independently built and deployed modules that come together to form a cohesive user experience. -->
+
+---
+level: 2
+layout: center
+class: text-center
+---
+
+
+<img src="/draw-example-1.svg" class="w-[450px] h-auto mt-8" />
+
+<!-- Image representation. Each part is independent -->
+
+---
+level: 2
+layout: center
+class: text-center
+---
+
+### Basically it's
+## Microservices, but for Frontend
 
 ---
 
-# What is a Microfrontend?
+<div grid="~ cols-2 gap-4" class="mt-8">
 
-A microfrontend is an architectural style where a frontend application is split into smaller, independently developed and deployed parts, similar to how microservices work on the backend.
+# Microservices
 
-<div v-click>
-
-## Basically it's like microservices, but for frontend
+# Microfrontends
 
 </div>
-
-<!-- Who knows -->
-
----
-layout: two-cols
----
-
-# Microfrontend Approaches
-
-## 1. iframe Approach
-
-<div v-click>
-
-- **Isolation:** Complete isolation between applications
-- **Pros:** True separation, no style conflicts
-- **Cons:** 
-  - Communication complexity (postMessage)
-  - Performance overhead
-  - SEO challenges
-  - UX limitations (scroll, focus)
-
-</div>
-
-::right::
-
-## 2. SPA Approach
-
-<div v-click>
-
-- **Integration:** Multiple SPAs loaded in the same page
-- **Pros:** Better performance, native integration
-- **Cons:**
-  - Shared dependencies management
-  - Version conflicts
-  - Bundle size issues
-  - Runtime coordination needed
-
-</div>
-
----
-
-# The Microservices Analogy
 
 <div grid="~ cols-2 gap-4" class="mt-8">
 
 <div v-click>
 
-## Backend Microservices
-
-- Independent services
+- One purpose service
 - Own database
 - Own deployment pipeline
-- API contracts
-- Service discovery
+- Own server / container
+- API contracts (OpenAPI)
 
 </div>
 
 <div v-click>
 
-## Frontend Microfrontends
-
-- Independent applications
+- One purpose application
 - Own bundle
 - Own deployment pipeline
-- Component contracts
-- Module federation
+- Own server / container
+- Component contracts (TypeScript)
 
 </div>
 
 </div>
 
-<div v-click class="mt-8 text-center">
+<!-- Let's see an overview of the differences between microservices and microfrontends. -->
 
-**Same principles, different execution**
 
-</div>
+
 
 ---
-transition: slide-up
-level: 2
+layout: center
+class: text-center
 ---
 
-# Why you shouldn't use microfrontends
+# Okay, but how would you ACTUALLY use it?
+
+---
+layout: center
+class: text-center
+---
+
+# iframes
 
 <div v-click>
 
-## The Reality Check
+### REALLY?
+
+</div>
+
+---
+
+# iframes
+
+<div v-click>
+
+Complete isolation between applications
+
+</div>
+
+<div v-click>
+
+Pros:
++ True separation
++ No style conflicts
+
+</div>
+
+<div v-click>
+
+Cons:
+- Communication complexity (postMessage)
+- Routing complexity
+- SEO challenges
+- UX limitations (scroll, focus, responsiveness)
 
 </div>
 
@@ -150,73 +161,109 @@ level: 2
 layout: two-cols
 ---
 
-# Problem 1: Monorepo Alternative
+# SPA
 
 <div v-click>
 
-**Why split when you can share?**
-
-- Shared components
-- Shared utilities
-- Shared types
-- Single build pipeline
-- Easier refactoring
-- Better DX
+One or many SPAs loaded in the same page
 
 </div>
 
-::right::
-
 <div v-click>
 
-## When Monorepo Works Better
-
-- Small to medium teams
-- Tightly coupled features
-- Shared design system
-- Need for atomic commits
-- Faster development cycles
+Pros (than iframes):
++ Better performance
++ More customization options
 
 </div>
 
----
-layout: two-cols
----
-
-# Problem 2: Dependency Hell
-
 <div v-click>
 
-## The Nightmare
-
-- Multiple versions of React
-- Duplicate dependencies
-- Bundle size explosion
+Cons:
+- Shared dependencies management
 - Version conflicts
-- Runtime errors
-- Shared dependency management complexity
+- Bundle size issues
 
 </div>
 
 ::right::
 
-<div v-click>
+<img src="/draw-example-2.svg" class="w-[450px]" />
 
-```json
-{
-  "react": "^19.1.0",  // Shell
-  "react": "^18.2.0", // Remote 1
-  "react": "^19.0.0"  // Remote 2
-}
-```
+TODO: ADD IMAGE OF EXPLANATION
 
-**Which version wins?**
-
-</div>
+<!-- For each React SPA, the bundle of each app contains the React library and IS NOT reused -->
 
 ---
 
-# Problem 3: Complexity Overhead
+# Module Federation
+
+<div v-click>
+
+One or many modules (entire apps or single components) loaded in the same page
+
+</div>
+
+<div v-click>
+
+Pros (than SPAs):
++ Better performance (Lazy loading)
++ Composability
++ Shared dependencies
+
+</div>
+
+<div v-click>
+
+Cons:
+- Flexibility of granularity
+- Integration complexity
+
+</div>
+
+<!-- Better performance: Lazy loading and code splitting 
+Composability: Granular loading and composition of components
+-->
+
+---
+level: 2
+layout: center
+class: text-center
+---
+
+# When you should NOT use microfrontends?
+
+<!-- Okay SO... -->
+
+---
+level: 2
+layout: center
+class: text-center
+---
+
+### When you should NOT use microfrontends?
+
+<br>
+
+# Single team
+
+---
+level: 2
+layout: center
+class: text-center
+---
+
+### When you should NOT use microfrontends?
+
+<br>
+
+# Strong need to have independent modules
+
+
+
+---
+
+# The hidden complexity
 
 <div grid="~ cols-3 gap-4" class="mt-8">
 
@@ -256,50 +303,6 @@ layout: two-cols
 </div>
 
 ---
-transition: slide-up
-level: 2
----
-
-# Why we used microfrontends
-
-<div v-click>
-
-## The EPD Post Use Case
-
-</div>
-
----
-layout: default
----
-
-# Real-World Scenario: EPD Post
-
-<div v-click>
-
-## The Challenge
-
-- Multiple teams working on different features
-- Need for independent deployments
-- Different technology stacks (React, Vue)
-- Legacy system integration
-- Team autonomy requirements
-
-</div>
-
-<div v-click class="mt-8">
-
-## The Solution
-
-Microfrontends with Module Federation allowed us to:
-
-- Deploy features independently
-- Use different frameworks
-- Maintain team boundaries
-- Integrate legacy systems gradually
-
-</div>
-
----
 layout: two-cols
 ---
 
@@ -333,213 +336,56 @@ layout: two-cols
 
 </div>
 
+
 ---
-transition: slide-up
-level: 2
+layout: center
+class: text-center
 ---
 
 # Module Federation
 
-<div v-click>
-
-## The Modern Solution
-
-</div>
+TODO: NOTE ON WHAT WE USED AT POST
 
 ---
-layout: default
----
-
-# Module Federation vs Traditional Bundles
-
-<div grid="~ cols-2 gap-8" class="mt-8">
-
-<div v-click>
-
-## Traditional Bundles
-
-```javascript
-// Everything bundled together
-import Component from './Component'
-```
-
-- Static imports
-- All code in one bundle
-- No runtime flexibility
-- Tight coupling
-
-</div>
-
-<div v-click>
-
-## Module Federation
-
-```javascript
-// Runtime import from remote
-const Component = lazy(() => 
-  import('@brownbag/react/Card')
-)
-```
-
-- Dynamic imports
-- Shared dependencies
-- Runtime composition
-- Loose coupling
-
-</div>
-
-</div>
-
----
-layout: default
----
-
-# How Module Federation Works
-
-<div v-click>
-
-## The Architecture
-
-```
-┌─────────────┐
-│    Shell    │  (Host)
-│  (React)    │
-└──────┬──────┘
-       │
-       ├───► @brownbag/react (Remote)
-       │    - Card
-       │    - Calendar
-       │    - Chart
-       │
-       └───► @brownbag/vue (Remote)
-            - FinancialTable
-```
-
-</div>
-
-<div v-click class="mt-8">
-
-**Each remote exposes modules that the host can consume at runtime**
-
-</div>
-
----
-layout: two-cols
----
-
-# Module Federation Configuration
-
-## Host Configuration
-
-```typescript {all|13-30|31-46|all}
-import { federation } from "@module-federation/vite";
-
-federation({
-  name: "host",
-  remotes: {
-    "@brownbag/react": {
-      type: "module",
-      name: "@brownbag/react",
-      entry: "http://localhost:5174/remoteEntry.js",
-      entryGlobalName: "remote",
-      shareScope: "default",
-    },
-    "@brownbag/vue": {
-      type: "module",
-      name: "@brownbag/vue",
-      entry: "http://localhost:5173/remoteEntry.js",
-      entryGlobalName: "remote",
-      shareScope: "default",
-    },
-  },
-  shared: {
-    react: {
-      requiredVersion: dependencies.react,
-      singleton: true,
-    },
-  },
-})
-```
-
-::right::
-
-## Remote Configuration
-
-```typescript {all|19-26|all}
-federation({
-  name: "@brownbag/react",
-  filename: "remoteEntry.js",
-  exposes: {
-    "./Card": "./src/components/card/Card.tsx",
-    "./Calendar": "./src/components/calendar/Calendar.tsx",
-    "./LinearChart": "./src/components/linear-chart/LinearChart.tsx",
-  },
-  shared: {
-    react: {
-      requiredVersion: dependencies.react,
-      singleton: true,
-    },
-  },
-})
-```
-
----
-transition: slide-up
 level: 2
+layout: center
+class: text-center
 ---
 
-# Hands On: Import - Lazy - Runtime
+<img src="/draw-example-3.svg" class="w-[450px] h-auto mt-8" />
 
-<div v-click>
+<!-- Image representation. Each part is independent. <br/> <br/> With module federation, the shell and the react app could share the React version -->
 
-## The Three Patterns
-
-</div>
+TODO: Change urls to different domain with different libraries versions
 
 ---
+level: 2
 layout: default
 ---
 
-# Pattern 1: Static Import (Traditional)
 
-```typescript
-// Static import - bundled at build time
-import Card from "./components/Card.tsx";
+# Importing a component from a remote module
 
-function App() {
-  return <Card />;
-}
-```
+<div v-click class="mt-12">
 
-<div v-click class="mt-4">
+```typescript 
+import { lazy, Suspense } from "react";
 
-**Limitations:**
-- Code is always included in bundle
-- No runtime flexibility
-- Tight coupling
-
-</div>
-
----
-layout: default
----
-
-# Pattern 2: Lazy Import (React.lazy)
-
-```typescript {all|2|6-7|8|all}
-import { lazy } from "react";
-import LazyComponent from "./LazyComponent.tsx";
-
-const Card = () => {
-  // @ts-ignore
+const LazyCard = () => {
   const Component = lazy(async () => 
-    import("@brownbag/react/Card")
+    await import("@brownbag/react/Card")
   );
-  return <LazyComponent component={Component} />;
+
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <Component />
+    </Suspense>
+  );
 };
 ```
 
-<div v-click class="mt-4">
+</div>
+<div v-click class="mt-12">
 
 **Benefits:**
 - Code splitting
@@ -549,202 +395,6 @@ const Card = () => {
 
 </div>
 
----
-layout: default
----
-
-# Pattern 3: Runtime Dynamic Import
-
-```typescript {all|9-15|16-22|29-35|all}
-import { useEffect, useState } from "react";
-
-const FinancialTable = () => {
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const loadElement = async () => {
-      try {
-        // Runtime import
-        await import("@brownbag/vue/FinancialTable");
-        if (mounted) setLoaded(true);
-      } catch (err) {
-        console.error("Failed to load", err);
-      }
-    };
-    loadElement();
-  }, []);
-
-  return (
-    <LazyCustomElement
-      tagName="vue-financial-table"
-      loaded={loaded}
-    />
-  );
-};
-```
-
-<div v-click class="mt-4">
-
-**Use Case:** Custom elements, Vue components, conditional loading
-
-</div>
-
----
-layout: two-cols
----
-
-# LazyComponent Wrapper
-
-```typescript {all|8-11|13-22|all}
-import React, {
-  type ComponentType,
-  type LazyExoticComponent,
-  Suspense,
-} from "react";
-
-type LazyComponentProps = {
-  component: LazyExoticComponent<ComponentType<any>>;
-  fallback?: React.ReactNode;
-};
-
-const LazyComponent: React.FC<LazyComponentProps> = ({
-  component: RemoteComponent,
-  fallback = <div>Loading...</div>,
-}) => {
-  return (
-    <Suspense fallback={fallback}>
-      <RemoteComponent />
-    </Suspense>
-  );
-};
-```
-
-::right::
-
-<div v-click>
-
-## Why the Wrapper?
-
-- Consistent error handling
-- Loading states
-- Reusable pattern
-- Type safety
-- Suspense integration
-
-</div>
-
----
-layout: default
----
-
-# Complete Example: Shell App
-
-```typescript {all|1-4|6-15|17-23|25-32|all}
-import Card from "./components/Card.tsx";
-import Calendar from "./components/Calendar.tsx";
-import Chart from "./components/Chart.tsx";
-import FinancialTable from "./components/FinancialTable.tsx";
-
-function App() {
-  return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 10 }}>
-      <h1>Shell</h1>
-      <div style={{ display: "flex", gap: 10 }}>
-        <Calendar />  {/* React remote */}
-        <Chart />     {/* React remote */}
-        <FinancialTable />  {/* Vue remote */}
-      </div>
-      <div style={{ display: "flex", gap: 20 }}>
-        <Card />  {/* React remote */}
-      </div>
-    </div>
-  );
-}
-```
-
-<div v-click class="mt-4">
-
-**All components loaded from different remotes at runtime!**
-
-</div>
-
----
-transition: slide-up
-level: 2
----
-
-# Extra: Rolldown Native
-
-<div v-click>
-
-## The Future of Module Federation
-
-</div>
-
----
-layout: default
----
-
-# What is Rolldown?
-
-<div v-click>
-
-## Native Rust-based Bundler
-
-- **Performance:** Written in Rust for speed
-- **Compatibility:** Drop-in replacement for Rollup
-- **Module Federation:** Native support planned
-- **Future:** Potential standard for MF builds
-
-</div>
-
-<div v-click class="mt-8">
-
-## Current Status
-
-- Early development
-- Performance improvements
-- Better tree-shaking
-- Faster builds
-
-</div>
-
----
-layout: default
----
-
-# Rolldown + Module Federation
-
-<div v-click>
-
-## The Promise
-
-```typescript
-// Future configuration might look like:
-import { rolldown } from '@rolldown/vite'
-import { federation } from '@module-federation/rolldown'
-
-export default {
-  plugins: [
-    rolldown(),
-    federation({
-      // Native, faster implementation
-    })
-  ]
-}
-```
-
-</div>
-
-<div v-click class="mt-8">
-
-**Benefits:**
-- Faster build times
-- Better performance
-- Native Rust implementation
-- Improved developer experience
-
-</div>
 
 ---
 layout: center
@@ -791,6 +441,6 @@ Thank you!
 
 <div class="mt-8 text-sm opacity-75">
 
-Slides created with [Slidev](https://sli.dev)
+Mention Fabrizzio
 
 </div>

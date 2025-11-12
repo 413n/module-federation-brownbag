@@ -1,36 +1,32 @@
-import Card from "./components/Card.tsx";
-import Calendar from "./components/Calendar.tsx";
-import Chart from "./components/Chart.tsx";
 import FinancialTable from "./components/FinancialTable.tsx";
+import { Calendar, Card, LinearChart } from "./components/LazyComponents.tsx";
 
 function App() {
-  return (
-    <div
-      style={{
-        padding: "20px 20px",
-        display: "flex",
-        flexDirection: "column",
-        gap: 10,
-      }}
-    >
-      <h1 style={{ fontSize: 30, fontWeight: 600 }}>Shell</h1>
-      <div style={{ display: "flex", gap: 10 }}>
-        <Calendar />
-        <div style={{ width: 600 }}>
-          <Chart />
-        </div>
-        <FinancialTable />
-      </div>
-      <div
-        style={{
-          display: "flex",
-          gap: 20,
-        }}
-      >
-        <Card />
-      </div>
-    </div>
-  );
+	return (
+		<div
+			className="p-8 flex flex-col gap-6"
+		>
+			<h1 className="text-2xl font-semibold">Shell</h1>
+
+			<div className="flex flex-row gap-4">
+				<div className="flex-1">
+					<Calendar />
+				</div>
+				<div className="flex-1">
+					<LinearChart />
+				</div>
+			</div>
+			<div className="flex flex-row gap-4">
+				<div className="flex-1">
+					<FinancialTable />
+				</div>
+				<div className="flex-1">
+					<Card />
+				</div>
+
+			</div>
+		</div>
+	);
 }
 
 export default App;
