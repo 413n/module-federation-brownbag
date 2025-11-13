@@ -85,11 +85,11 @@ class: text-center
 # What is the microfrontend architecture?
 <br>
 
-<p class="text-xl">
+<div class="text-xl">
 
 ## ❝ An architectural style where <br>  independently deliverable frontend applications  <br> are composed into a greater whole. ❞ <br> 
 ### ~ Martin Fowler
-</p>
+</div>
 
 ---
 hideInToc: true
