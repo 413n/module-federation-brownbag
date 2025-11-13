@@ -9,10 +9,14 @@ import {
 	CardTitle,
 } from "@/components/ui/card.tsx";
 
+// Simulate slow component loading
+// await new Promise((resolve) => setTimeout(resolve, 2000));
+
 function CalendarWidget() {
 	const [date, setDate] = useState<Date | undefined>(new Date());
 
 	const url = `http://localhost:${import.meta.env.VITE_PORT}/`;
+
 	return (
 		<div>
 			<Card>

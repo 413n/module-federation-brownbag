@@ -11,7 +11,8 @@ transition: fade
 mdc: true
 duration: 35min
 
-level: 2
+hideInToc: true
+level: 3
 layout: center
 class: text-white text-center bg-[#006ec7]
 ---
@@ -30,42 +31,58 @@ Don't expect to leave with a clear yes or no. You will leave with more questions
  -->
 
 ---
-level: 2
+hideInToc: true
+layout: two-cols
 ---
 
 # Alessandro Narciso
 
-- Working at `adesso` since 2022
-- I like frontend and UX design
-- Cats lover
-- TODO
+<div class="flex flex-col gap-6 mt-12">
+
+  <div v-click>
+
+  ## Working at `adesso` since 2022
+  </div>
+  <div v-click>
+
+  ## I like frontend and UX design
+  </div>
+  <div v-click>
+
+  ## Cats lover
+  </div>
+</div>
+
+::right::
+
+<img src="/avatar.png" class="w-[150px] absolute top-12 right-12 rounded-xl" />
+
 
 ---
-level: 2
-layout: two-cols
-layoutClass: gap-16
+hideInToc: true
 ---
 
 # Agenda
 
-<Toc maxDepth="1" class="text-base" />
+<Toc maxDepth="1" class="text-2xl mt-12" />
 
 ---
 layout: center
 class: text-center
 ---
 
-# What is the Microfrontend architecture?
+# What is the microfrontend architecture?
 
 <!-- A microfrontend is an architecture that aims to split an application into separated modules that can be developed and deployed independently. -->
 
 
 ---
+hideInToc: true
 layout: center
 class: text-center
 ---
 
-# What is the Microfrontend architecture?
+# What is the microfrontend architecture?
 <br>
 
 <p class="text-xl">
@@ -75,7 +92,7 @@ class: text-center
 </p>
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -85,7 +102,7 @@ class: text-center
 <!-- Image representation. Each part is independent -->
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -95,41 +112,66 @@ class: text-center
 
 ---
 title: Microservices vs Microfrontends
+layout: two-cols
 ---
-
-<div grid="~ cols-2 gap-4">
 
 # Microservices
 
-# Microfrontends
-
-</div>
-
-<div grid="~ cols-2 gap-4" class="mt-8">
-
-<div v-click>
+<br>
+<v-click>
 
 - One purpose service
+</v-click>
+<v-click at="3">
+
 - Own database
+</v-click>
+<v-click at="5">
+
 - Own deployment pipeline
-- Own server / container
-- API contracts (OpenAPI)
-- Runtime invocation 
+</v-click>
+<v-click at="7">
 
-</div>
+ - Own server / container
+ </v-click>
+<v-click at="9">
 
-<div v-click>
+ - API contracts (OpenAPI) 
+</v-click>
+<v-click at="11">
 
-- One application/feature/component
-- Own bundle
-- Own deployment pipeline
-- Own server / container
-- Component contracts (TypeScript)
-- Runtime import
+ - Runtime invocation
+ </v-click>
 
-</div>
+::right::
 
-</div>
+# Microfrontends
+
+<br>
+<v-click at="2">
+
+ - One application/feature/component
+</v-click>
+<v-click at="4">
+
+ - Own bundle
+</v-click>
+<v-click at="6">
+
+ - Own deployment pipeline
+</v-click>
+<v-click at="8">
+
+ - Own server / container
+</v-click>
+<v-click at="10">
+
+ - Component contracts (TypeScript) 
+</v-click>
+<v-click at="12">
+
+ - Runtime import
+</v-click>
 
 <!-- Let's see an overview of the differences between microservices and microfrontends. -->
 
@@ -138,12 +180,12 @@ layout: center
 class: text-center
 ---
 
-# How would you ACTUALLY implement microfrontends?
+# How do you implement microfrontends?
 
 <!-- Okay, BUT ... -->
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -152,16 +194,14 @@ class: text-center
 
 <div v-click>
 
-### REALLY?
+### WHAAAT?
 
-<div class="flex flex-row justify-center absolute bottom-0 left-0 right-0">
-<img src="/cat1.gif" class="w-[200px] h-auto mt-8" />
-</div>
+<img src="/cat2.jpg" class="w-[300px] h-auto mt-12" />
 
 </div>
 
 ---
-level: 2
+hideInToc: true
 ---
 
 # iframes
@@ -191,7 +231,7 @@ Cons:
 </div>
 
 ---
-level: 2
+hideInToc: true
 layout: two-cols
 ---
 
@@ -222,16 +262,12 @@ Cons:
 
 ::right::
 
-<div v-click>
-
 <img src="/draw-example-2.svg" class="w-[450px]" />
-
-</div>
 
 <!-- For each React SPA, the bundle of each app contains the React library and IS NOT reused. Conflicts of library versions may occur -->
 
 ---
-level: 2
+hideInToc: true
 layout: two-cols
 ---
 
@@ -239,7 +275,7 @@ layout: two-cols
 
 <div v-click>
 
-One or many modules (entire apps or single components) loaded in the same page
+One or many modules (entire apps, features or single components) loaded in the same page
 
 </div>
 
@@ -263,11 +299,7 @@ Cons:
 
 ::right::
 
-<div v-click>
-
 <img src="/draw-example-2.svg" class="w-[450px]" />
-
-</div>
 
 <!-- Better performance: Lazy loading and code splitting 
 Composability: Granular loading and composition of components
@@ -275,7 +307,7 @@ Isolation between modules versions
 -->
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -285,7 +317,7 @@ class: text-center
 <!-- Okay so, also based on the lessons we learned at Post, let's see when I can recommend it or when instead I would probably push you off of the idea to implement it -->
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -321,7 +353,7 @@ class: text-center
 
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -335,7 +367,7 @@ class: text-center
 
   # One team
   </div>
-  <div v-click>
+  <div v-click class="text-red-400">
   Probably not worth
   </div>
 </div>
@@ -346,7 +378,7 @@ class: text-center
 
   # More than one team?
   </div>
-  <div v-click>
+  <div v-click class="text-amber-400">
 
   Well, it depends™️
   </div>
@@ -356,7 +388,7 @@ class: text-center
 
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -369,9 +401,9 @@ class: text-center
 <div class="flex-1">
   <div v-click>
 
-  # One team per module
+  # One team <br> per module
   </div>
-  <div v-click>
+  <div v-click class="text-green-400">
   Probably worth
   </div>
 </div>
@@ -379,9 +411,9 @@ class: text-center
 <div class="flex-1">
   <div v-click>
 
-  # One team on many modules
+  # One team <br> on many modules
   </div>
-  <div v-click>
+  <div v-click class="text-red-400">
   Probably not worth
   </div>
 </div>
@@ -390,7 +422,7 @@ class: text-center
 
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -404,7 +436,7 @@ class: text-center
 
   # All together
   </div>
-  <div v-click>
+  <div v-click class="text-red-400">
   Not worth
   </div>
 </div>
@@ -415,7 +447,7 @@ class: text-center
 
   # Independently
   </div>
-  <div v-click>
+  <div v-click class="text-green-400">
 
   Probably worth
   </div>
@@ -425,7 +457,7 @@ class: text-center
 
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -435,27 +467,22 @@ class: text-center
 <div class="flex flex-row gap-8 mt-16">
 
 <div class="flex-1">
-
   <div v-click>
 
   # No
   </div>
-
-  <div v-click>
+  <div v-click class="text-red-400">
 
   Probably not worth
   </div>
 </div>
 
-
 <div class="flex-1">
-
   <div v-click>
 
   # Yes
   </div>
-
-  <div v-click>
+  <div v-click class="text-amber-400">
 
   Well, it depends™️
   </div>
@@ -465,7 +492,7 @@ class: text-center
 
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -474,7 +501,7 @@ class: text-center
 
 
 ---
-level: 2
+hideInToc: true
 ---
 
 <div class="flex flex-col gap-2">
@@ -506,7 +533,7 @@ level: 2
 </div>
 
 ---
-level: 2
+hideInToc: true
 ---
 
 <div class="flex flex-col gap-2">
@@ -545,10 +572,11 @@ class: text-center
 # The hidden complexity
 
 ---
-level: 2
+hideInToc: true
 ---
 
 # The hidden complexity
+
 <div class="flex flex-col gap-8 mt-16">
 <div v-click>
 
@@ -585,7 +613,7 @@ class: text-center
 <!-- This is what we used at Swiss Post to implement microfrontends. Between all options, this is what we choose. -->
 
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
@@ -594,40 +622,119 @@ class: text-center
 
 <!-- Image representation. Each part is independent. <br/> <br/> With module federation, the shell and the react app could share the React version without the need of downloading again the React bundle and allows multiple version to co-exist -->
 
-
 ---
+hideInToc: true
 layout: center
 class: text-center
 ---
 
 # How do you use module federation?
 
+---
+hideInToc: true
+---
+
+# How do you use module federation?
+
+<div class="flex flex-col gap-8 mt-16">
 <div v-click>
-- Defining the remote modules we want to use
+
+## 1. Defining the remote modules we want to use
 </div>
 <div v-click>
-- Define what we expose from each remote module
+
+## 2. Define what we expose from each remote module
 </div>
 <div v-click>
-- Import the module
+
+## 3. Import the module
+</div>
 </div>
 
 <!-- Let's see an example of how to use module federation. -->
 
+
 ---
-level: 2
+hideInToc: true
 layout: default
+---
+
+# Define the remote modules we want to use
+
+<div class="mt-8">
+
+```typescript {1|6-23|8|8-14|15-21}{lines:true}
+// shell/vite.config.ts
+export default defineConfig(({ mode }) => {
+	return {
+		plugins: [
+      // ...
+			federation({
+				remotes: {
+					"@brownbag/react": {
+						type: "module",
+						name: "@brownbag/react",
+						entry: "http://localhost:5001/remoteEntry.js",
+						entryGlobalName: "remote",
+						shareScope: "default",
+					},
+					"@brownbag/vue": {
+						type: "module",
+						name: "@brownbag/vue",
+						entry: "http://localhost:5002/remoteEntry.js",
+						entryGlobalName: "remote",
+						shareScope: "default",
+					},
+				},
+        // ...
+```
+
+</div>
+
+
+---
+hideInToc: true
+---
+
+# Define what we expose from each remote module
+
+<div class="mt-8">
+
+```typescript {1|6-15|7|11-15|9-10}{lines:true}
+// react-remote/vite.config.ts
+export default defineConfig(({ mode }) => {
+	return {
+		plugins: [
+      // ...
+			federation({
+				name: "@brownbag/react",
+				filename: "remoteEntry.js",
+        // Not importing any remote modules
+				remotes: {},
+				exposes: {
+					"./Card": "./src/components/card/Card.tsx",
+					"./Calendar": "./src/components/calendar/Calendar.tsx",
+					"./LinearChart": "./src/components/linear-chart/LinearChart.tsx",
+				},
+        // ...
+```
+
+</div>
+
+---
+hideInToc: true
 ---
 
 # Importing a component from a remote module
 
-<div v-click class="mt-12">
+<div class="mt-12">
 
-```typescript 
+```typescript  {1|5-7|10-12}{lines:true}
+// shell/src/components/LazyCard.tsx
 import { lazy, Suspense } from "react";
 
 const LazyCard = () => {
-  const Component = lazy(async () => 
+  const Component = lazy(async () =>
     await import("@brownbag/react/Card")
   );
 
@@ -640,15 +747,6 @@ const LazyCard = () => {
 ```
 
 </div>
-<div v-click class="mt-12">
-
-**Benefits:**
-- Code splitting
-- Lazy loading
-- Better initial load time
-- Runtime import from remote
-
-</div>
 
 
 ---
@@ -658,12 +756,22 @@ class: text-center
 
 # Code deep dive
 
+
+<img src="/cat3.jpg" class="w-[300px] mt-16" />
+
+
 ---
-level: 2
+hideInToc: true
 layout: center
 class: text-center
 ---
 
-# Thank you!
+# Questions?
 
-TODO: Add cat image
+---
+hideInToc: true
+layout: center
+class: text-center
+---
+
+<img src="/cat4.jpg" class="w-[300px] mt-16" />
