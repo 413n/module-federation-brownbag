@@ -1,45 +1,54 @@
 ---
-# try also 'default' to start simple
 theme: apple-basic
-# random image from a curated Unsplash collection by Anthony
-# like them? see https://unsplash.com/collections/94734566/slidev
-background: https://cdn.jsdelivr.net/gh/slidevjs/slidev-covers@main/static/UqV3Chmk8v4.webp
-# some information about your slides (markdown enabled)
 title: Why you shouldn't use microfrontends
 info: |
   "Why you shouldn't use microfrontends" by @413n
-# apply UnoCSS classes to the current slide
-class: text-center
-# https://sli.dev/features/drawing
 drawings:
   persist: false
 addons:
   - excalidraw
-# slide transition: https://sli.dev/guide/animations.html#slide-transitions
 transition: fade
-# enable MDC Syntax: https://sli.dev/features/mdc
 mdc: true
-# duration of the presentation
 duration: 35min
 
+level: 2
 layout: center
-layoutClass: gap-16
+class: text-white text-center bg-[#006ec7]
 ---
 
 # Why you shouldn't use microfrontends
 
-A practical journey through microfrontends and module federation
+<img src="/adesso.png" class="absolute bottom-4 left-0 w-[200px] h-auto mt-8 grayscale brightness-300" />
 
-<!-- Joke on title. <br/> <br/> I'm trying to convince you to not use them. Of course, I'm not saying you should never use them. <br/> <br/> Mention that this is basically the lessons learned from the Post Windseeker project. -->
+<!-- Hello everyone, welcome to my tech talk about microfrontends.
+<br/> <br/>
+and Yes, the title is correct. <br>
+Today I will try to convince you to NOT use microfrontends. <br>
+BUT if you really think it may be a good idea, you will find interesting what we learned while using microfrontends on a new Swiss Post project. <br>
+Don't expect to leave with a clear yes or no. You will leave with more questions than answers.
+<br><br>
+ -->
 
 ---
+level: 2
+---
+
+# Alessandro Narciso
+
+- Working at `adesso` since 2022
+- I like frontend and UX design
+- Cats lover
+- TODO
+
+---
+level: 2
 layout: two-cols
 layoutClass: gap-16
 ---
 
 # Agenda
 
-<Toc maxDepth="1" class="text-sm" />
+<Toc maxDepth="1" class="text-base" />
 
 ---
 layout: center
@@ -48,14 +57,28 @@ class: text-center
 
 # What is the Microfrontend architecture?
 
-<!-- A microfrontend is an approach to frontend development where an application is split into distinct, independently built and deployed modules that come together to form a cohesive user experience. -->
+<!-- A microfrontend is an architecture that aims to split an application into separated modules that can be developed and deployed independently. -->
+
+
+---
+layout: center
+class: text-center
+---
+
+# What is the Microfrontend architecture?
+<br>
+
+<p class="text-xl">
+
+## ❝ An architectural style where <br>  independently deliverable frontend applications  <br> are composed into a greater whole. ❞ <br> 
+### ~ Martin Fowler
+</p>
 
 ---
 level: 2
 layout: center
 class: text-center
 ---
-
 
 <img src="/draw-example-1.svg" class="w-[450px] h-auto mt-8" />
 
@@ -71,8 +94,10 @@ class: text-center
 ## Microservices, but for Frontend
 
 ---
+title: Microservices vs Microfrontends
+---
 
-<div grid="~ cols-2 gap-4" class="mt-8">
+<div grid="~ cols-2 gap-4">
 
 # Microservices
 
@@ -89,16 +114,18 @@ class: text-center
 - Own deployment pipeline
 - Own server / container
 - API contracts (OpenAPI)
+- Runtime invocation 
 
 </div>
 
 <div v-click>
 
-- One purpose application
+- One application/feature/component
 - Own bundle
 - Own deployment pipeline
 - Own server / container
 - Component contracts (TypeScript)
+- Runtime import
 
 </div>
 
@@ -106,17 +133,17 @@ class: text-center
 
 <!-- Let's see an overview of the differences between microservices and microfrontends. -->
 
-
-
-
 ---
 layout: center
 class: text-center
 ---
 
-# Okay, but how would you ACTUALLY use it?
+# How would you ACTUALLY implement microfrontends?
+
+<!-- Okay, BUT ... -->
 
 ---
+level: 2
 layout: center
 class: text-center
 ---
@@ -127,8 +154,14 @@ class: text-center
 
 ### REALLY?
 
+<div class="flex flex-row justify-center absolute bottom-0 left-0 right-0">
+<img src="/cat1.gif" class="w-[200px] h-auto mt-8" />
 </div>
 
+</div>
+
+---
+level: 2
 ---
 
 # iframes
@@ -158,6 +191,7 @@ Cons:
 </div>
 
 ---
+level: 2
 layout: two-cols
 ---
 
@@ -188,12 +222,17 @@ Cons:
 
 ::right::
 
+<div v-click>
+
 <img src="/draw-example-2.svg" class="w-[450px]" />
 
-TODO: ADD IMAGE OF EXPLANATION
+</div>
 
-<!-- For each React SPA, the bundle of each app contains the React library and IS NOT reused -->
+<!-- For each React SPA, the bundle of each app contains the React library and IS NOT reused. Conflicts of library versions may occur -->
 
+---
+level: 2
+layout: two-cols
 ---
 
 # Module Federation
@@ -221,8 +260,18 @@ Cons:
 
 </div>
 
+
+::right::
+
+<div v-click>
+
+<img src="/draw-example-2.svg" class="w-[450px]" />
+
+</div>
+
 <!-- Better performance: Lazy loading and code splitting 
 Composability: Granular loading and composition of components
+Isolation between modules versions
 -->
 
 ---
@@ -231,21 +280,9 @@ layout: center
 class: text-center
 ---
 
-# When you should NOT use microfrontends?
+# When should you consider microfrontend?
 
-<!-- Okay SO... -->
-
----
-level: 2
-layout: center
-class: text-center
----
-
-### When you should NOT use microfrontends?
-
-<br>
-
-# Single team
+<!-- Okay so, also based on the lessons we learned at Post, let's see when I can recommend it or when instead I would probably push you off of the idea to implement it -->
 
 ---
 level: 2
@@ -253,89 +290,290 @@ layout: center
 class: text-center
 ---
 
-### When you should NOT use microfrontends?
+# Key factors to take in consideration
 
-<br>
+<div class="flex flex-row gap-16 mt-16">
+<div v-click class="flex-1">
 
-# Strong need to have independent modules
+  ## Teams
+</div>
+<div v-click class="flex-1">
+
+  ## Modules
+</div>
+<div v-click class="flex-1">
+
+  ## Releases
+</div>
+<div v-click class="flex-1">
+
+  ## Reusability
+</div>
+</div>
 
 
+<!-- 
+[click] Teams: how many teams will work on the frontend and how they are scoped 
+[click] Modules: how many modules (applicatioins, features or components) 
+[click] Releases: how will the modules be released
+[click] Reusability: how will the modules be reused across applications
+ -->
 
+
+---
+level: 2
+layout: center
+class: text-center
+---
+
+# How many teams will be working on the frontend?
+
+<div class="flex flex-row gap-8 mt-16">
+
+<div class="flex-1">
+  <div v-click>
+
+  # One team
+  </div>
+  <div v-click>
+  Probably not worth
+  </div>
+</div>
+
+
+<div class="flex-1">
+  <div v-click>
+
+  # More than one team?
+  </div>
+  <div v-click>
+
+  Well, it depends™️
+  </div>
+</div>
+
+</div>
+
+
+---
+level: 2
+layout: center
+class: text-center
+---
+
+# How do you expect teams working on the modules?
+
+<div class="flex flex-row gap-6 mt-16">
+
+
+<div class="flex-1">
+  <div v-click>
+
+  # One team per module
+  </div>
+  <div v-click>
+  Probably worth
+  </div>
+</div>
+
+<div class="flex-1">
+  <div v-click>
+
+  # One team on many modules
+  </div>
+  <div v-click>
+  Probably not worth
+  </div>
+</div>
+
+</div>
+
+
+---
+level: 2
+layout: center
+class: text-center
+---
+
+# How do you expect to release your modules?
+
+<div class="flex flex-row gap-8 mt-16">
+
+<div class="flex-1">
+  <div v-click>
+
+  # All together
+  </div>
+  <div v-click>
+  Not worth
+  </div>
+</div>
+
+
+<div class="flex-1">
+  <div v-click>
+
+  # Independently
+  </div>
+  <div v-click>
+
+  Probably worth
+  </div>
+</div>
+
+</div>
+
+
+---
+level: 2
+layout: center
+class: text-center
+---
+
+# Do you need your modules to be shared across applications?
+
+<div class="flex flex-row gap-8 mt-16">
+
+<div class="flex-1">
+
+  <div v-click>
+
+  # No
+  </div>
+
+  <div v-click>
+
+  Probably not worth
+  </div>
+</div>
+
+
+<div class="flex-1">
+
+  <div v-click>
+
+  # Yes
+  </div>
+
+  <div v-click>
+
+  Well, it depends™️
+  </div>
+</div>
+
+</div>
+
+
+---
+level: 2
+layout: center
+class: text-center
+---
+
+# Practical examples
+
+
+---
+level: 2
+---
+
+<div class="flex flex-col gap-2">
+<div v-click>
+
+### Teams
+# 3 teams working on single features
+</div>
+<div v-click>
+
+### Modules
+# 1 web application with many features
+</div>
+<div v-click>
+
+### Releases
+# Each team release independently
+</div>
+<div v-click>
+
+### Reusability
+# No need to share components outside of these projects
+</div>
+
+<div v-click class="text-green-400 mt-8">
+
+## WORTH
+</div>
+</div>
+
+---
+level: 2
+---
+
+<div class="flex flex-col gap-2">
+<div v-click>
+
+### Teams
+# 1 team working on all projects
+</div>
+<div v-click>
+
+### Modules
+# 3 web applications, multiple features and 1 component library
+</div>
+<div v-click>
+
+### Releases
+# The team release all together
+</div>
+<div v-click>
+
+### Reusability
+# Maybe in the future some modules will be shared
+</div>
+
+<div v-click class="text-red-400 mt-8">
+
+## PROBABLY NOT WORTH
+</div>
+</div>
+
+---
+layout: center
+class: text-center
 ---
 
 # The hidden complexity
 
-<div grid="~ cols-3 gap-4" class="mt-8">
-
-<div v-click>
-
-## Development
-
-- Multiple repos
-- Multiple build processes
-- Cross-repo debugging
-- Environment management
-
-</div>
-
-<div v-click>
-
-## Deployment
-
-- Coordinated releases
-- Version compatibility
-- Rollback complexity
-- Testing across boundaries
-
-</div>
-
-<div v-click>
-
-## Maintenance
-
-- Dependency updates
-- Security patches
-- Breaking changes
-- Documentation sync
-
-</div>
-
-</div>
-
 ---
-layout: two-cols
+level: 2
 ---
 
-# When Microfrontends Make Sense
-
+# The hidden complexity
+<div class="flex flex-col gap-8 mt-16">
 <div v-click>
 
-## ✅ Good Use Cases
-
-- Large organizations
-- Multiple autonomous teams
-- Different tech stacks needed
-- Legacy system integration
-- Independent release cycles
-- Clear domain boundaries
-
+## Infrastructure
 </div>
-
-::right::
-
 <div v-click>
 
-## ❌ Bad Use Cases
+## CI/CD support
+</div>
+<div v-click>
 
-- Small teams
-- Tightly coupled features
-- Single technology stack
-- No clear boundaries
-- Limited resources
-- Premature optimization
+## Modules versioning with breaking changes
+</div>
+<div v-click>
 
+## End-to-end testing
+</div>
 </div>
 
+<!-- 
+Infrastructure: because every module needs a separate server/container<br>
+CI/CD support: because every module needs a separate CI/CD pipeline to be deployed independently <br>
+Modules versioning with breaking changes: because every module needs to be retrocompatible with the other modules. Otherwise you will get runtime errors <br>
+End-to-end testing: because every module since it's independent may fail to integrate correctly with the other modules <br>
+ -->
 
 ---
 layout: center
@@ -344,7 +582,7 @@ class: text-center
 
 # Module Federation
 
-TODO: NOTE ON WHAT WE USED AT POST
+<!-- This is what we used at Swiss Post to implement microfrontends. Between all options, this is what we choose. -->
 
 ---
 level: 2
@@ -354,15 +592,32 @@ class: text-center
 
 <img src="/draw-example-3.svg" class="w-[450px] h-auto mt-8" />
 
-<!-- Image representation. Each part is independent. <br/> <br/> With module federation, the shell and the react app could share the React version -->
+<!-- Image representation. Each part is independent. <br/> <br/> With module federation, the shell and the react app could share the React version without the need of downloading again the React bundle and allows multiple version to co-exist -->
 
-TODO: Change urls to different domain with different libraries versions
+
+---
+layout: center
+class: text-center
+---
+
+# How do you use module federation?
+
+<div v-click>
+- Defining the remote modules we want to use
+</div>
+<div v-click>
+- Define what we expose from each remote module
+</div>
+<div v-click>
+- Import the module
+</div>
+
+<!-- Let's see an example of how to use module federation. -->
 
 ---
 level: 2
 layout: default
 ---
-
 
 # Importing a component from a remote module
 
@@ -401,46 +656,14 @@ layout: center
 class: text-center
 ---
 
-# Key Takeaways
-
-<div v-click class="mt-8 text-left max-w-2xl mx-auto">
-
-1. **Microfrontends are not always the answer**
-   - Consider monorepo first
-   - Evaluate team size and needs
-
-2. **Module Federation solves real problems**
-   - Runtime composition
-   - Shared dependencies
-   - Independent deployments
-
-3. **Use the right pattern**
-   - Lazy imports for React components
-   - Runtime imports for custom elements
-   - Proper error handling
-
-4. **The future is bright**
-   - Rolldown native support
-   - Better tooling
-   - Improved performance
-
-</div>
+# Code deep dive
 
 ---
+level: 2
 layout: center
 class: text-center
 ---
 
-# Questions?
+# Thank you!
 
-<div class="mt-12">
-
-Thank you!
-
-</div>
-
-<div class="mt-8 text-sm opacity-75">
-
-Mention Fabrizzio
-
-</div>
+TODO: Add cat image
