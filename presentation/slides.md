@@ -508,7 +508,7 @@ hideInToc: true
 <div v-click>
 
 ### Teams
-# 3 teams working on single features
+# 3 teams working on their own features
 </div>
 <div v-click>
 
@@ -523,12 +523,12 @@ hideInToc: true
 <div v-click>
 
 ### Reusability
-# No need to share components outside of these projects
+# Features don't need to be shared across other applications
 </div>
 
 <div v-click class="text-green-400 mt-8">
 
-## WORTH
+## PROBABLY WORTH
 </div>
 </div>
 
@@ -540,7 +540,7 @@ hideInToc: true
 <div v-click>
 
 ### Teams
-# 1 team working on all projects
+# 1 team working on all modules
 </div>
 <div v-click>
 
